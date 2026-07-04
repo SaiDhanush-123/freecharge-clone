@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freecharge Clone - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Desktop Metadata & Helper Panel -->
+  <div class="meta-panel">
+    <h3>Freecharge Clone Developer Tools</h3>
+    <p>This is a pixel-perfect clone of the Freecharge payment app with <strong>Global Editing Mode</strong>.</p>
+    <p>Activate edit mode using the floating button in the bottom-right corner of the app screen, then tap on any
+      element to change it.</p>
+    <button class="meta-btn meta-btn-accent" id="dev-toggle-edit">
+      <span class="pulse-dot"></span> Toggle Edit Mode
+    </button>
+    <button class="meta-btn" id="dev-reset-defaults">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg> Reset Default Data
+    </button>
+    <button class="meta-btn" id="dev-export-data">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+      </svg> Export JSON Data
+    </button>
+  </div>
+
+  <!-- Global SVG gradients definitions -->
+  <svg style="width:0; height:0; position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="pink-orange-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e6286e" />
+        <stop offset="100%" stop-color="#ff5a2c" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Main Responsive Smartphone Frame -->
+  <div class="app-container" id="app-container">
+
+    <!-- Global Editing Switch moved to page bottom -->
+
+    <!-- ======================================= -->
+    <!-- VIEW 1: HOME PAGE                       -->
+    <!-- ======================================= -->
+    <div id="view-home" class="view-page active">
+
+      <!-- Top Sticky Header -->
+      <header class="home-header">
+        <div class="header-left">
+          <div class="profile-avatar-btn" id="header-avatar-btn">
+            <!-- User Icon outline -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <div class="warning-badge" id="avatar-warning-badge"></div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="header-btn" id="search-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+            </svg>
+          </button>
+          <div style="position: relative; display: flex; align-items: center;">
+            <button class="header-btn" id="notifications-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+              </svg>
+              <div class="blue-dot" id="bell-blue-dot"></div>
+            </button>
+            <!-- Bell dropdown toggle edit button -->
+            <div class="bell-dropdown hidden" id="bell-edit-dropdown">
+              <button type="button" class="edit-mode-toggle-btn" id="edit-mode-toggle-bell">
+                <span class="pulse-dot"></span>
+                <span class="edit-btn-text">Enable Editing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Contents -->
+      <div class="home-screen">
+        <div class="home-content">
+
+          <!-- Banners Carousel -->
+          <div class="banner-carousel">
+            <div class="promo-banner" id="banner-offer-1">
+              <div class="banner-content">
+                <div class="banner-title" data-editable="text" id="state-banner-title">0% Platform Fee<br>on mobile
+                  recharge</div>
+                <div class="banner-subtitle" data-editable="text" id="state-banner-subtitle">via UPI, Debit, or Credit
+                  Card</div>
+                <button class="banner-btn" data-editable="text" id="state-banner-btn-text">RECHARGE NOW</button>
+              </div>
+              <div class="banner-graphic">
+                <div class="zero-percent" data-editable="text" id="state-banner-percent">0<span>%</span></div>
+              </div>
+              <div class="banner-tc" data-editable="text" id="state-banner-tc">*T&C Apply</div>
+            </div>
+          </div>
+
+          <!-- Money Transfer Section -->
+          <div class="card-section">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="card-title" data-editable="text" id="state-mt-title">Money Transfer</span>
+                <img src="powered_by_upi_clean.png?v=4" style="height: 16px; object-fit: contain; margin-left: 6px; align-self: center; margin-top: 1px;" alt="Powered by UPI">
+              </div>
+              <button class="card-menu-btn">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+                </svg>
+                <div class="orange-dot"></div>
+              </button>
+            </div>
+
+            <!-- Transfer Actions Grid -->
+            <div class="action-grid" id="money-transfer-grid">
+              <!-- Item 1 -->
+              <div class="grid-item">
+                <div class="grid-icon-wrapper has-image">
+                  <img src="mt_icon_box_clean1.png" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" alt="Scan QR">
+                </div>
+                <span class="grid-label" data-editable="text" id="state-mt-action1">Scan QR</span>
+              </div>
+              <!-- Item 2 -->
+              <div class="grid-item">
+                <div class="grid-icon-wrapper has-image">
+                  <img src="mt_icon_box_clean2.png" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" alt="UPI ID/Mobile">
+                </div>
+                <span class="grid-label" data-editable="text" id="state-mt-action2">UPI ID/Mobile</span>
+              </div>
+              <!-- Item 3 -->
+              <div class="grid-item">
+                <div class="grid-icon-wrapper has-image">
+                  <img src="mt_icon_box_clean3.png" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" alt="Check Balance">
+                </div>
+                <span class="grid-label" data-editable="text" id="state-mt-action3">Check Balance</span>
+              </div>
+              <!-- Item 4 -->
+              <div class="grid-item" id="btn-home-to-bank-self" style="cursor: pointer;">
+                <div class="grid-icon-wrapper has-image">
+                  <img src="mt_icon_box_clean4.png" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" alt="To Bank/Self">
+                </div>
+                <span class="grid-label" data-editable="text" id="state-mt-action4">To Bank/Self</span>
+              </div>
+            </div>
+
+            <!-- Search Bar inside Money Transfer -->
+            <div class="search-contact-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <input type="text" id="home-contact-search" placeholder="Pay to Contacts, Phone No or UPI ID" disabled>
+            </div>
+
+            <!-- UPI ID row -->
+            <div class="upi-id-bar">
+              <div class="upi-id-text-wrap">
+                <span id="state-upi-id" data-editable="text">akhil.sabkq@freecharge</span>
+                <svg class="copy-icon" id="copy-upi-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
+                </svg>
+              </div>
+              <div class="my-qr-trigger" id="home-qr-trigger">
+                <span data-editable="text" id="state-my-qr-label">My QR</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.25 12v1.5m0 0v1.875c0 .621-.504 1.125-1.125 1.125H15m1.5-3h1.875c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125H18M13.5 16.5v1.875c0 .621.504 1.125 1.125 1.125H16.5M13.5 13.5H15v1.875" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- PIN Free Payments Strip -->
+            <div class="alert-strip" id="home-upi-lite-strip">
+              <div class="alert-left">
+                <svg class="alert-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 01.67 1.34l-.04.022c-1.147.573-2.438-.462-2.127-1.706l.71-2.836-.042.02a.75.75 0 11-.671-1.34l.041-.022zM12 9a.75.75 0 100-1.5.75.75 0 000 1.5z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span data-editable="text" id="state-upi-lite-label">PIN free payments</span>
+              </div>
+              <div class="alert-action-btn" data-editable="text" id="state-upi-lite-action">ACTIVATE UPI LITE</div>
+            </div>
+          </div>
+
+          <!-- Recharges & Bill Payments Section -->
+          <div class="card-section">
+            <div class="card-header">
+              <div class="card-title-wrap" style="align-items: center;">
+                <span class="card-title" data-editable="text" id="state-recharges-title">Recharges & Bill Pay...</span>
+                <img src="bbps_logo.png" style="height: 22px; object-fit: contain; margin-left: 4px;" alt="Pay Bills Logo">
+              </div>
+              <div class="my-bills-btn" style="border: none; background: none; padding: 0; display: flex; align-items: center;">
+                <img src="my_bills_header_clean.png" style="height: 18px; object-fit: contain;" alt="MY BILLS">
+              </div>
+            </div>
+
+            <!-- Recharge grid items -->
+            <div class="recharge-grid" id="recharge-items-grid">
+              <!-- Mobile Recharge -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="3" width="12" height="18" rx="2" />
+                    <path d="M12 18h.01M11 5h2" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-1">Mobile Recharge</span>
+              </div>
+              <!-- Mobile Postpaid -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="3" width="12" height="18" rx="2" />
+                    <path d="M12 18h.01" />
+                    <path d="M10 9.5h4M10 8h4M10.5 7c0.6 0 1.4.3 1.4 1s-.8 1-1.4 1m0 0l1.4 1.8" stroke-width="1.2" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-2">Mobile Postpaid</span>
+              </div>
+              <!-- CC Bill -->
+              <div class="grid-item recharge-item">
+                <span class="new-badge" data-editable="text" id="state-badge-new">NEW</span>
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="14" height="10" rx="1.5" transform="rotate(-6 3 6)" opacity="0.5" />
+                    <rect x="6" y="8" width="15" height="10" rx="1.5" fill="white" />
+                    <rect x="8" y="10" width="3" height="2" rx="0.3" fill="url(#pink-orange-grad)" stroke="none" />
+                    <path d="M13 14h5" stroke-width="1.2" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-3">Pay Credit Card Bill</span>
+              </div>
+              <!-- Electricity -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18h6M10 21h4" />
+                    <path d="M12 3a6 6 0 0 0-6 6c0 2.5 1.5 4.5 3 5.5v3.5h6v-3.5c1.5-1 3-3 3-5.5a6 6 0 0 0-6-6z" />
+                    <path d="M10 9h4M12 7v4" stroke-width="1" opacity="0.4" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-4">Electricity</span>
+              </div>
+              <!-- FASTag -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="17" r="1.8" />
+                    <circle cx="17" cy="17" r="1.8" />
+                    <path
+                      d="M5 17h10M5 17H3.5A1.5 1.5 0 0 1 2 15.5v-3.5L4 7.5h11l2 4V15a1.5 1.5 0 0 1-1.5 1.5H15M7 7.5V4h10v3.5" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-5">FASTag Recharge</span>
+              </div>
+              <!-- DTH -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 5A11 11 0 0 1 9 16m0 0l-3 3m3-3L5 12m4 4h4" />
+                    <circle cx="19" cy="4" r="1.5" fill="url(#pink-orange-grad)" stroke="none" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-6">DTH Recharge</span>
+              </div>
+              <!-- Water -->
+              <div class="grid-item recharge-item">
+                <div class="grid-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#pink-orange-grad)" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 10h10M12 4v6M12 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-7">Water</span>
+              </div>
+              <!-- View More -->
+              <div class="grid-item recharge-item" id="btn-recharges-more">
+                <div class="grid-icon-wrapper" style="background-color: var(--primary-orange-light);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary-orange)" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </div>
+                <span class="grid-label" data-editable="text" id="state-rc-8">View More</span>
+              </div>
+            </div>
+
+            <!-- Google Play Closable Banner Popup inside grid area -->
+            <div class="google-play-popup" id="google-play-banner-popup">
+              <button class="play-popup-close" id="google-play-close-btn">&times;</button>
+              <div class="play-popup-content">
+                <div class="play-popup-icon-wrap">
+                  <!-- Embed a clean inline logo or standard Google Play logo -->
+                  <svg width="22" height="22" viewBox="0 0 512 512">
+                    <path fill="#00E676"
+                      d="M373.1,238.6L99.2,80.5C87.4,73.8,75,83.9,75,97.6v316.8c0,13.7,12.4,23.8,24.2,17.1l273.9-158.1C384.8,266.6,384.8,245.4,373.1,238.6z" />
+                    <path fill="#29B6F6" d="M75,97.6v158.4l155-155L99.2,80.5C90.2,75.4,79.5,81.9,75,97.6z" />
+                    <path fill="#FF1744" d="M75,256v158.4c4.5,15.7,15.2,22.2,24.2,17.1l130.8-20.3L75,256z" />
+                    <path fill="#FFEA00" d="M373.1,238.6L230,351v2l143.1-82.6C384.8,266.6,384.8,245.4,373.1,238.6z" />
+                  </svg>
+                </div>
+                <div class="play-popup-text-wrap">
+                  <span data-editable="text" id="state-gp-text1"><strong>Buy Google Play recharge codes</strong> in just
+                    a few taps!</span>
+                  <a href="#" class="play-popup-action" data-editable="text" id="state-gp-btn">BUY NOW</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spotlight Section -->
+          <div class="section-header" data-editable="text" id="state-spotlight-header">Spotlight</div>
+          <div class="spotlight-row">
+
+            <!-- Card 1 -->
+            <a href="#" class="spotlight-card">
+              <div class="spotlight-top purple-bg editable-image-container">
+                <div class="image-edit-overlay" data-img-key="spotlight1">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+                  </svg>
+                </div>
+                <!-- Inline Mock Phone Card Render -->
+                <svg width="120" height="90" viewBox="0 0 120 90" id="img-spotlight1">
+                  <!-- Phone skeleton -->
+                  <rect x="25" y="10" width="40" height="75" rx="6" fill="#fff" stroke="#aaa" stroke-width="1.5" />
+                  <rect x="30" y="18" width="30" height="30" rx="3" fill="#fafafa" stroke="#ff5722" stroke-width="1" />
+                  <!-- QR Grid mock -->
+                  <path d="M34 22h8v8h-8zM50 22h6v6h-6zM34 38h6v6h-6z" fill="#333" />
+                  <line x1="30" y1="54" x2="60" y2="54" stroke="#ff5722" stroke-width="2" />
+                  <!-- RuPay Card -->
+                  <rect x="62" y="25" width="42" height="26" rx="4" fill="#ffcc80" stroke="#f57c00" stroke-width="1"
+                    transform="rotate(10 62 25)" />
+                  <text x="66" y="38" font-size="5" fill="#333" font-weight="bold"
+                    transform="rotate(10 62 25)">RuPay</text>
+                  <!-- Coins Stack -->
+                  <circle cx="20" cy="70" r="8" fill="#ffd54f" />
+                  <circle cx="20" cy="74" r="8" fill="#ffca28" />
+                  <circle cx="20" cy="78" r="8" fill="#ffb300" />
+                </svg>
+              </div>
+              <div class="spotlight-bottom">
+                <div>
+                  <div class="spotlight-title" data-editable="text" id="state-spot1-title">RuPay Credit Card<br>+ UPI
+                  </div>
+                  <div class="spotlight-desc" data-editable="text" id="state-spot1-desc">Pay anytime, earn rewards and
+                    much more.</div>
+                </div>
+                <div>
+                  <button class="spotlight-btn" data-editable="text" id="state-spot1-btn">TRY NOW</button>
+                  <div class="spotlight-tc" data-editable="text" id="state-spot1-tc">*T&C Apply</div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="#" class="spotlight-card">
+              <div class="spotlight-top blue-bg editable-image-container">
+                <div class="image-edit-overlay" data-img-key="spotlight2">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+                  </svg>
+                </div>
+                <!-- Inline Mock Bill payment -->
+                <svg width="120" height="90" viewBox="0 0 120 90" id="img-spotlight2">
+                  <!-- Phone structure -->
+                  <rect x="40" y="10" width="40" height="75" rx="6" fill="#fff" stroke="#aaa" stroke-width="1.5" />
+                  <circle cx="60" cy="40" r="14" fill="#e8f5e9" />
+                  <!-- Checkmark check circle -->
+                  <path d="M54 40l4 4 8-8" fill="none" stroke="#4caf50" stroke-width="3" stroke-linecap="round" />
+                  <text x="46" y="65" font-size="5" fill="#333" font-weight="bold">Bill Paid</text>
+                  <!-- Sim logos floaters -->
+                  <circle cx="20" cy="24" r="7" fill="#e53935" />
+                  <text x="17" y="26" font-size="5" fill="#fff" font-weight="bold">airtel</text>
+                  <circle cx="100" cy="30" r="8" fill="#1e88e5" />
+                  <text x="97" y="32" font-size="5" fill="#fff" font-weight="bold">Jio</text>
+                  <circle cx="26" cy="55" r="7" fill="#ffb300" />
+                  <text x="24" y="57" font-size="5" fill="#333" font-weight="bold">Vi</text>
+                </svg>
+              </div>
+              <div class="spotlight-bottom">
+                <div>
+                  <div class="spotlight-title" data-editable="text" id="state-spot2-title">Postpaid Bill Payment<br>Made
+                    Easy</div>
+                  <div class="spotlight-desc" data-editable="text" id="state-spot2-desc">Enjoy fast & secure Bill
+                    Payment using your phone.</div>
+                </div>
+                <div>
+                  <button class="spotlight-btn" data-editable="text" id="state-spot2-btn">PAY NOW</button>
+                  <div class="spotlight-tc" data-editable="text" id="state-spot2-tc">*T&C Apply</div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Featured Section -->
+          <div class="section-header" data-editable="text" id="state-featured-header">Featured</div>
+          <div class="featured-card">
+            <div class="featured-content">
+              <div>
+                <div class="featured-title" data-editable="text" id="state-feat-title">Tap, scan, or swipe—<br>RuPay
+                  works every-time</div>
+                <div class="featured-desc" data-editable="text" id="state-feat-desc">Earn bank rewards & enjoy credit
+                  flexibility</div>
+              </div>
+              <button class="featured-btn" data-editable="text" id="state-feat-btn">BUY NOW</button>
+            </div>
+            <div class="featured-graphic editable-image-container">
+              <div class="image-edit-overlay" data-img-key="featured">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+                </svg>
+              </div>
+              <!-- Inline Graphic for RuPay Banner Card -->
+              <svg width="120" height="100" viewBox="0 0 120 100" id="img-featured">
+                <!-- Phone -->
+                <rect x="45" y="10" width="45" height="80" rx="6" fill="#fff" stroke="#777" stroke-width="1" />
+                <rect x="50" y="18" width="35" height="30" rx="2" fill="#fafafa" stroke="#ff5722" />
+                <path d="M54 22h6v6h-6zM74 22h6v6h-6z" fill="#333" />
+                <!-- Logo -->
+                <rect x="52" y="70" width="16" height="6" fill="#ef5350" rx="1" />
+                <text x="54" y="75" font-size="4" fill="#fff">UPI</text>
+                <!-- RuPay Card -->
+                <rect x="70" y="30" width="40" height="24" rx="4" fill="#ffd54f" stroke="#ffa000"
+                  transform="rotate(-15 70 30)" />
+                <text x="74" y="42" font-size="4" fill="#333" font-weight="bold"
+                  transform="rotate(-15 70 30)">RuPay</text>
+                <!-- Coins Stack -->
+                <circle cx="28" cy="74" r="7" fill="#ffd54f" />
+                <circle cx="28" cy="79" r="7" fill="#ffca28" />
+                <circle cx="28" cy="84" r="7" fill="#ffb300" />
+              </svg>
+            </div>
+            <div class="banner-tc" data-editable="text" id="state-feat-tc" style="right:16px; bottom:8px; left:auto;">
+              *T&C Apply</div>
+          </div>
+
+          <!-- Support Section -->
+          <div class="section-header" data-editable="text" id="state-support-header">Support</div>
+          <div class="list-card" id="home-support-list">
+
+            <!-- Item 1: My Transactions -->
+            <a href="#" class="list-item" id="btn-home-transactions">
+              <div class="list-item-left">
+                <div class="list-item-icon icon-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L17.5 12M21 7.5H7.5" />
+                  </svg>
+                </div>
+                <div class="list-item-info">
+                  <span class="list-item-title" data-editable="text" id="state-support-item1-title">My
+                    Transactions</span>
+                </div>
+              </div>
+              <div class="list-item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </a>
+
+            <!-- Item 2: Need Help? -->
+            <a href="#" class="list-item">
+              <div class="list-item-left">
+                <div class="list-item-icon icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                  </svg>
+                </div>
+                <div class="list-item-info">
+                  <span class="list-item-title" data-editable="text" id="state-support-item2-title">Need Help?</span>
+                </div>
+              </div>
+              <div class="list-item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </a>
+
+            <!-- Item 3: How to use UPI Safely -->
+            <a href="#" class="list-item">
+              <div class="list-item-left">
+                <div class="list-item-icon icon-orange">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </div>
+                <div class="list-item-info">
+                  <span class="list-item-title" data-editable="text" id="state-support-item3-title">How to use UPI
+                    Safely</span>
+                </div>
+              </div>
+              <div class="list-item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- Bottom Axis Bank Footer text -->
+          <div class="app-footer-text" data-editable="text" id="state-footer-text">
+            Freecharge balance account prepaid payment instrument<br>issued by AXIS BANK
+          </div>
+
+          <!-- Removed Enable Editing Button -->
+
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Tab Bar (Only visible inside Home screen wrapper) -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-btn-home">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z" />
+          </svg>
+          Home
+        </a>
+        <div class="nav-item-qr-wrap" id="nav-btn-scan">
+          <div class="nav-qr-btn">
+            <!-- Floating center QR -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <!-- Corner brackets -->
+              <path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"
+                stroke-linecap="round" />
+              <!-- QR internal squares -->
+              <rect x="7" y="7" width="3" height="3" fill="currentColor" stroke="none" />
+              <rect x="14" y="7" width="3" height="3" fill="currentColor" stroke="none" />
+              <rect x="7" y="14" width="3" height="3" fill="currentColor" stroke="none" />
+              <rect x="14" y="14" width="2" height="2" fill="currentColor" stroke="none" />
+              <rect x="16" y="16" width="1" height="1" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="nav-qr-label">Scan QR</span>
+        </div>
+        <a href="#" class="nav-item" id="nav-btn-loans">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="overflow: visible;">
+            <path
+              d="M12 3a1.5 1.5 0 0 1 1.06.44l1.5 1.5a1.5 1.5 0 0 0 1.06.44h2.12a1.5 1.5 0 0 1 1.5 1.5v2.12a1.5 1.5 0 0 0 .44 1.06l1.5 1.5a1.5 1.5 0 0 1 0 2.12l-1.5 1.5a1.5 1.5 0 0 0-.44 1.06v2.12a1.5 1.5 0 0 1-1.5 1.5h-2.12a1.5 1.5 0 0 0-1.06.44l-1.5 1.5a1.5 1.5 0 0 1-2.12 0l-1.5-1.5a1.5 1.5 0 0 0-1.06-.44H6.38a1.5 1.5 0 0 1-1.5-1.5v-2.12a1.5 1.5 0 0 0-.44-1.06l-1.5-1.5a1.5 1.5 0 0 1 0-2.12l1.5-1.5a1.5 1.5 0 0 0 .44-1.06V6.38a1.5 1.5 0 0 1 1.5-1.5h2.12a1.5 1.5 0 0 0 1.06-.44l1.5-1.5A1.5 1.5 0 0 1 12 3z"
+              stroke-linejoin="round" />
+            <text x="12" y="15" font-family="var(--font-family)" font-size="9" font-weight="800" text-anchor="middle"
+              fill="currentColor">₹</text>
+          </svg>
+          Loans & Invest
+        </a>
+      </nav>
+
+    </div>
+
+    <!-- ======================================= -->
+    <!-- VIEW 2: ACCOUNT/PROFILE PAGE             -->
+    <!-- ======================================= -->
+    <div id="view-account" class="view-page slide-right">
+
+      <!-- Sticky Header -->
+      <div class="account-header-bar">
+        <button class="back-btn" id="account-back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <span class="account-header-title" data-editable="text" id="state-acc-header-title">Account</span>
+      </div>
+
+      <!-- Scrollable container for Account details -->
+      <div class="account-screen-scroll">
+
+        <!-- User Profile Box -->
+        <div class="account-user-card">
+          <div class="account-avatar editable-image-container" id="profile-initials-btn">
+            <div class="image-edit-overlay" data-img-key="avatar">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+              </svg>
+            </div>
+            <span id="state-user-initials" data-editable="text">SA</span>
+          </div>
+          <div class="account-user-info">
+            <div class="account-user-name-wrap">
+              <span class="account-user-name" id="state-user-name" data-editable="text">savvana akhil</span>
+              <!-- Verified blue check badge -->
+              <svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.454 1.355 4.49 4.49 0 011.355 3.454 4.49 4.49 0 011.548 3.397c0 1.357-.6 2.573-1.549 3.397a4.49 4.49 0 01-3.452 1.355 4.49 4.49 0 01-1.355 3.455 4.49 4.49 0 01-3.398 1.548c-1.356 0-2.572-.6-3.396-1.549a4.49 4.49 0 01-3.455-1.353 4.49 4.49 0 01-1.355-3.454 4.49 4.49 0 01-1.549-3.398c0-1.356.6-2.572 1.549-3.396a4.49 4.49 0 011.353-3.455 4.49 4.49 0 013.454-1.355zm5.722 7.765a.75.75 0 10-1.06-1.06L10.5 13.24l-.72-.72a.75.75 0 00-1.06 1.06l1.25 1.25a.75.75 0 001.06 0l2.825-2.825z"
+                  clip-rule="evenodd" />
+              </svg>
+            </div>
+            <span class="account-phone" id="state-user-phone" data-editable="text">+91 6372848981</span>
+            <div class="account-upi">
+              <span>UPI ID: <span id="state-user-upi" data-editable="text">akhil.sabkq@freecharge</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="copy-icon"
+                id="copy-upi-profile">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Shortcuts Row Card (Overlapping) -->
+        <div class="overlap-card-wrap">
+          <div class="quick-actions-card">
+            <div class="quick-action-btn" id="acc-btn-profile">
+              <div class="quick-action-icon">
+                <!-- Profile outline icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <span class="quick-action-label orange-dot-badge" data-editable="text"
+                id="state-shortcut-1">Profile</span>
+            </div>
+            <div class="quick-action-btn" id="acc-btn-myqr">
+              <div class="quick-action-icon">
+                <!-- QR icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                </svg>
+              </div>
+              <span class="quick-action-label" data-editable="text" id="state-shortcut-2">My QR</span>
+            </div>
+            <div class="quick-action-btn" id="acc-btn-upi">
+              <div class="quick-action-icon">
+                <img src="logo_cropped.png" style="width: 32px; height: 32px; object-fit: contain;"
+                  alt="Manage UPI Logo">
+              </div>
+              <span class="quick-action-label" data-editable="text" id="state-shortcut-3">Manage UPI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete KYC Strip -->
+        <div class="kyc-notice-strip" id="kyc-banner-strip">
+          <span data-editable="text" id="state-kyc-notice-text">Complete KYC for smooth experience:</span>
+          <span class="kyc-update-btn" data-editable="text" id="state-kyc-btn-text">UPDATE KYC</span>
+        </div>
+
+        <!-- Settings Menu List -->
+        <div class="account-list" id="account-settings-list">
+
+          <!-- Shake Scanner Toggle -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-1-title">Shake to Open QR
+                  Scanner</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-1-desc">Quick UPI payments, just a shake
+                  away</span>
+              </div>
+            </div>
+            <div class="switch-container">
+              <label class="switch-control">
+                <input type="checkbox" id="shake-scan-switch" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- My Transactions -->
+          <div class="list-item" id="btn-acc-transactions">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L17.5 12M21 7.5H7.5" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-2-title">My Transactions</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-2-desc">View all your payments with
+                  details</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- UPI Requests -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-3-title">UPI Payment Requests</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-3-desc">View all your pending
+                  requests</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Payment Settings -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.991l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.645-.869l.214-1.28z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-4-title">Payment Settings</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-4-desc">Add bank accounts, save cards
+                  and check KYC status</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Wallet -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-5-title">Wallet</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-5-desc">Use for recharges and bill
+                  payments</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div class="warning-badge-orange" id="wallet-warning-badge">!</div>
+              <div class="list-item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rate Us -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.48 3.499c.172-.46 1.13-.46 1.302 0l1.377 3.684a1 1 0 00.95.69h3.882c.49 0 .694.633.297.914l-3.14 2.228a1 1 0 00-.364 1.118l1.378 3.684c.172.46-.358.847-.756.56l-3.14-2.228a1 1 0 00-1.175 0l-3.14 2.228c-.398.287-.927-.1-.756-.56l1.378-3.684a1 1 0 00-.364-1.118L2.24 9.789c-.397-.282-.193-.914.297-.914h3.882a1 1 0 00.95-.69l1.378-3.684z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-6-title">Rate Us</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-6-desc">Help us improve your
+                  experience</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Cashback & Rewards -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625A2.625 2.625 0 1114.625 7.5H12m0-2.625V7.5m-9 3.75h18M12 7.5v13.5m-3-13.5h6" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-7-title">Cashback & Rewards</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-7-desc">Get cashbacks and brand
+                  vouchers</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Privacy & Security -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-8-title">Privacy & Security</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-8-desc">Set SMS preference, Enable app
+                  lock and more</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Help & Support -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M14.25 9.75v-4.5m0 4.5h4.5m-4.5 0l6-6m-3 18c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9zm0-3.75a5.25 5.25 0 100-10.5 5.25 5.25 0 000 10.5z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-9-title">Help & Support</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-9-desc">Connect with us to resolve any
+                  query</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Fraud Awareness -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-10-title">Fraud Awareness</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-10-desc">Prevent yourself from financial
+                  fraud</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- More on FreechargeBiz -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h2.25A2.25 2.25 0 0022.5 18.75v-6.75a2.25 2.25 0 00-2.25-2.25H18M9 9h.008v.008H9V9z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-11-title">More On FreechargeBiz</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-11-desc">Check stores near you and get
+                  more info</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- User Rights -->
+          <div class="list-item">
+            <div class="list-item-left">
+              <div class="list-item-icon icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="list-item-info">
+                <span class="list-item-title" data-editable="text" id="state-set-12-title">User Rights</span>
+                <span class="list-item-desc" data-editable="text" id="state-set-12-desc">Manage your nominee and account
+                  data</span>
+              </div>
+            </div>
+            <div class="list-item-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Logout Button Section -->
+        <div class="logout-btn-wrap">
+          <button class="logout-btn" id="logout-trigger-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
+            </svg>
+            <span data-editable="text" id="state-logout-text">Logout</span>
+          </button>
+        </div>
+
+        <!-- Version info footer -->
+        <div class="app-version-footer" data-editable="text" id="state-version-text">Version 22.1.0</div>
+
+        <!-- Removed Enable Editing Button -->
+
+      </div> <!-- /account-screen-scroll -->
+
+    </div>
+
+    <!-- ======================================= -->
+    <!-- VIEW 3: TRANSACTIONS & BALANCES PAGE     -->
+    <!-- ======================================= -->
+    <div id="view-transactions" class="view-page slide-right">
+
+      <!-- Sticky Header -->
+      <div class="account-header-bar">
+        <button class="back-btn" id="transactions-back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <span class="account-header-title" data-editable="text" id="state-tx-header-title">Transactions &
+          Balances</span>
+      </div>
+
+      <!-- Scrollable container for Transactions details -->
+      <div class="transactions-list-scroll">
+
+        <!-- UPI ID Row Box -->
+        <div class="tx-upi-box">
+          <div class="tx-upi-left">
+            <img src="upi_logo1.png"
+              style="height: 25px; object-fit: contain; vertical-align: middle; margin-right: -4px;" alt="UPI logo">
+            <span class="tx-upi-label">UPI ID :</span>
+          </div>
+          <span class="tx-upi-val" id="state-tx-upi" data-editable="text">akhil.sabkq@freecharge</span>
+        </div>
+
+        <!-- Balances Grid List -->
+        <div class="tx-balances-list">
+
+          <!-- Wallet Balance -->
+          <div class="balance-item-row">
+            <div class="balance-left">
+              <div class="balance-icon-circle bg-yellow-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary-orange)" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+                </svg>
+              </div>
+              <div class="balance-info-text">
+                <div class="balance-title-wrap">
+                  <span class="balance-title" data-editable="text" id="state-tx-wallet-title">Wallet Balance</span>
+                  <svg class="balance-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="balance-value-val" data-editable="text" id="state-tx-wallet-val">₹0</span>
+          </div>
+
+          <!-- UPI Lite -->
+          <div class="balance-item-row">
+            <div class="balance-left">
+              <div class="balance-icon-circle bg-grey-light">
+                <img src="upi_lite_clean_square.png" style="width: 38px; height: 38px; object-fit: contain; border-radius: 50%;" alt="UPI Lite logo">
+              </div>
+              <div class="balance-info-text">
+                <span class="balance-title" data-editable="text" id="state-tx-lite-title">UPI Lite</span>
+                <span class="balance-desc" data-editable="text" id="state-tx-lite-desc">Pay without PIN superfast</span>
+              </div>
+            </div>
+            <span class="balance-action-trigger" data-editable="text" id="state-tx-lite-btn">ACTIVATE</span>
+          </div>
+
+          <!-- Bank Account -->
+          <div class="balance-item-row">
+            <div class="balance-left">
+              <div class="balance-icon-circle bg-orange-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary-orange)" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.5m-15 10.5V10.5M3 21h18M12 9h.008v.008H12V9z" />
+                </svg>
+              </div>
+              <div class="balance-info-text">
+                <span class="balance-title" data-editable="text" id="state-tx-bank-title">Bank Account</span>
+              </div>
+            </div>
+            <span class="balance-action-trigger" data-editable="text" id="state-tx-bank-btn">CHECK BALANCE</span>
+          </div>
+
+        </div>
+
+        <!-- Payments History List section -->
+        <div class="payments-history-header-bar">
+          <span class="payments-history-title" data-editable="text" id="state-tx-history-title">Payments History</span>
+          <div class="payments-history-actions">
+            <button class="tx-search-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </button>
+            <button class="tx-filter-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- List items rendered dynamically in JS -->
+        <div class="payments-history-list" id="payments-history-list"></div>
+
+        <!-- Removed Enable Editing Button -->
+
+      </div> <!-- /transactions-list-scroll -->
+
+    </div>
+
+    <!-- ======================================= -->
+    <!-- VIEW 4: TRANSACTION DETAILS RECEIPT VIEW-->
+    <!-- ======================================= -->
+    <div id="view-tx-detail" class="view-page slide-right">
+
+      <!-- Sticky Header -->
+      <div class="account-header-bar">
+        <button class="back-btn" id="tx-detail-back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <span class="account-header-title" data-editable="text" id="state-tx-detail-header"
+          style="max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Paid To Savvana
+          Akhil</span>
+        <span class="header-need-help-btn" data-editable="text" id="state-tx-detail-help"
+          style="font-size: 11.5px; font-weight: 700; color: #ff5722; cursor: pointer; margin-left: auto;">NEED
+          HELP?</span>
+      </div>
+
+      <!-- Scrollable container for Receipt Details -->
+      <div class="tx-detail-scroll">
+
+        <!-- Top Overview Card -->
+        <div class="receipt-card receipt-overview-card">
+          <div class="receipt-overview-row">
+            <div class="receipt-avatar-circle" data-editable="text" id="state-tx-detail-avatar">SA</div>
+            <div class="receipt-title-block">
+              <span class="receipt-to-label" data-editable="text" id="state-tx-detail-to-label">To SAVVANA AKHIL</span>
+              <span class="receipt-vpa-text" data-editable="text"
+                id="state-tx-detail-vpa">XXXXXXXXXXX0250@BARB0RAYAGA.ifsc.npci</span>
+              <span class="receipt-date-text" data-editable="text" id="state-tx-detail-date">Today, 6:23 PM</span>
+            </div>
+            <div class="receipt-right-block">
+              <span class="receipt-amount-text" data-editable="text" id="state-tx-detail-amount">₹1</span>
+              <span class="receipt-status-badge" data-editable="text" id="state-tx-detail-status">Success</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paid From Card -->
+        <div class="receipt-card">
+          <div class="receipt-section-title" data-editable="text" id="state-tx-detail-from-title">Paid From</div>
+          <div class="receipt-payment-source" data-editable="text" id="state-tx-detail-source-name">Freecharge UPI</div>
+          <div class="receipt-source-amount" data-editable="text" id="state-tx-detail-source-amount">₹1</div>
+        </div>
+
+        <!-- Payment Information Card -->
+        <div class="receipt-card payment-info-card">
+          <div class="receipt-section-title" data-editable="text" id="state-tx-detail-info-title">Payment Information
+          </div>
+
+          <div class="info-field-group">
+            <span class="info-field-label" data-editable="text" id="state-tx-detail-bank-label">Bank Account</span>
+            <div class="info-bank-value-row">
+              <span class="info-bank-arrow">&#9664;</span>
+              <span class="info-bank-mask" data-editable="text" id="state-tx-detail-bank-mask">xxxx 4823</span>
+            </div>
+          </div>
+
+          <div class="info-field-group">
+            <span class="info-field-label" data-editable="text" id="state-tx-detail-upi-label">UPI Transaction ID</span>
+            <div class="info-value-copy-row">
+              <span class="info-field-value font-monospace" data-editable="text"
+                id="state-tx-detail-upi-id">530750171856</span>
+              <button class="receipt-copy-btn" id="btn-copy-tx-upi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="copy-icon-tx">
+                  <path
+                    d="M8 7V6c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2h-1M6 9H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-3" />
+                </svg>
+                COPY
+              </button>
+            </div>
+          </div>
+
+          <div class="info-field-group">
+            <span class="info-field-label" data-editable="text" id="state-tx-detail-comments-label">Comments</span>
+            <span class="info-field-value" data-editable="text" id="state-tx-detail-comments">UPI</span>
+          </div>
+
+          <div class="info-field-group">
+            <span class="info-field-label" data-editable="text" id="state-tx-detail-fc-label">FC Transaction ID</span>
+            <div class="info-value-copy-row">
+              <span class="info-field-value font-monospace" data-editable="text"
+                id="state-tx-detail-fc-id">AXIFRC3d70937584055b74984ab54fda850</span>
+              <button class="receipt-copy-btn" id="btn-copy-tx-fc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="copy-icon-tx">
+                  <path
+                    d="M8 7V6c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2h-1M6 9H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-3" />
+                </svg>
+                COPY
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Status Timeline Card -->
+        <div class="receipt-card status-timeline-card">
+          <div class="receipt-section-title" data-editable="text" id="state-tx-detail-status-title">Transaction Status
+          </div>
+          <div class="status-timeline">
+
+            <div class="timeline-step step-done">
+              <div class="step-check-circle">&#10003;</div>
+              <span class="step-label" data-editable="text" id="state-tx-step1-lbl">Payment Initiated</span>
+            </div>
+
+            <div class="timeline-step step-done">
+              <div class="step-check-circle">&#10003;</div>
+              <span class="step-label" data-editable="text" id="state-tx-step2-lbl">Money Debited From Account</span>
+            </div>
+
+            <div class="timeline-step step-done">
+              <div class="step-check-circle">&#10003;</div>
+              <span class="step-label" data-editable="text" id="state-tx-step3-lbl">Money Sent To Receivers
+                Account</span>
+            </div>
+
+            <div class="timeline-step step-done">
+              <div class="step-check-circle">&#10003;</div>
+              <span class="step-label" data-editable="text" id="state-tx-step4-lbl">Payment Completed</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Quick Recharges Links Card -->
+        <div class="receipt-card recharges-links-card">
+          <div class="receipt-section-title" data-editable="text" id="state-tx-detail-shortcut-title">Other Recharges &
+            Bill Payments</div>
+          <div class="receipt-shortcuts-row">
+
+            <div class="receipt-shortcut-btn" id="tx-sc-mobile-rc">
+              <div class="sc-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="3" width="12" height="18" rx="2" />
+                  <path d="M12 18h.01M11 5h2" stroke-width="1.5" />
+                </svg>
+              </div>
+              <span class="sc-label">Mobile Recharge</span>
+            </div>
+
+            <div class="receipt-shortcut-btn" id="tx-sc-mobile-pp">
+              <div class="sc-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="3" width="12" height="18" rx="2" />
+                  <path d="M12 18h.01" />
+                  <path d="M10 9.5h4M10 8h4M10.5 7c0.6 0 1.4.3 1.4 1s-.8 1-1.4 1m0 0l1.4 1.8" stroke-width="1.2" />
+                </svg>
+              </div>
+              <span class="sc-label">Mobile Postpaid</span>
+            </div>
+
+            <div class="receipt-shortcut-btn" id="tx-sc-dth">
+              <div class="sc-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 5A11 11 0 0 1 9 16m0 0l-3 3m3-3L5 12m4 4h4" />
+                  <circle cx="19" cy="4" r="1.5" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <span class="sc-label">DTH</span>
+            </div>
+
+            <div class="receipt-shortcut-btn" id="tx-sc-fastag">
+              <div class="sc-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="7" cy="17" r="1.8" />
+                  <circle cx="17" cy="17" r="1.8" />
+                  <path
+                    d="M5 17h10M5 17H3.5A1.5 1.5 0 0 1 2 15.5v-3.5L4 7.5h11l2 4V15a1.5 1.5 0 0 1-1.5 1.5H15M7 7.5V4h10v3.5" />
+                </svg>
+              </div>
+              <span class="sc-label">FasTAG</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Branding Logo footer -->
+        <div class="receipt-footer-brand">
+          <span
+            style="font-size: 6px; font-weight: 800; color: #888; letter-spacing: 0.3px; line-height: 1; text-transform: uppercase;">Powered
+            by</span>
+          <svg width="34" height="10" viewBox="0 0 45 14" style="overflow: visible; margin-top: 1px;">
+            <text x="0" y="11" font-family="'Inter', sans-serif" font-size="11" font-weight="900" font-style="italic"
+              fill="#777" letter-spacing="-0.5">UPI</text>
+            <g transform="translate(23, 1)">
+              <polygon points="2,0 5.5,0 3.5,11 0,11" fill="#777" />
+              <polygon points="6.5,0 10,0 8,11 4.5,11" fill="#777" />
+              <polygon points="11,0 14.5,0 12.5,11 9,11" fill="#777" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Removed Enable Editing Button -->
+
+      </div> <!-- /tx-detail-scroll -->
+
+      <!-- Sticky bottom share button -->
+      <div class="receipt-share-footer">
+        <button class="share-btn-accent" id="btn-tx-detail-share">SHARE</button>
+      </div>
+
+    </div>
+
+    <!-- ======================================= -->
+    <!-- VIEW 5: TO SELF/BANK ACCOUNT VIEW       -->
+    <!-- ======================================= -->
+    <div id="view-to-bank-self" class="view-page slide-right">
+
+      <!-- Sticky Header -->
+      <div class="account-header-bar" style="justify-content: space-between; padding-right: 16px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="back-btn" id="to-bank-back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <span class="account-header-title" style="font-weight: 800; font-size: 15px; color: var(--text-dark);">To
+            Self/Bank Account</span>
+        </div>
+        <!-- Powered by UPI Logo -->
+        <div style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center;">
+          <span
+            style="font-size: 5px; font-weight: 800; color: #757575; letter-spacing: 0.3px; line-height: 1; text-transform: uppercase;">POWERED
+            BY</span>
+          <svg width="34" height="10" viewBox="0 0 45 14" style="overflow: visible; margin-top: 1px;">
+            <text x="0" y="11" font-family="'Inter', sans-serif" font-size="11" font-weight="900" font-style="italic"
+              fill="#2d2d2d" letter-spacing="-0.5">UPI</text>
+            <g transform="translate(23, 1)">
+              <polygon points="2,0 5.5,0 3.5,11 0,11" fill="#097939" />
+              <polygon points="6.5,0 10,0 8,11 4.5,11" fill="#0f4f95" />
+              <polygon points="11,0 14.5,0 12.5,11 9,11" fill="#f04f23" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Segmented Tab Bar -->
+      <div class="bank-tabs-wrapper">
+        <div class="bank-tabs-container">
+          <button type="button" class="bank-tab-btn" id="btn-bank-tab-self">TO SELF</button>
+          <button type="button" class="bank-tab-btn active" id="btn-bank-tab-bank">TO BANK</button>
+        </div>
+      </div>
+
+      <!-- Scrollable content for Form fields -->
+      <div class="bank-form-scroll">
+
+        <!-- Info notice strip -->
+        <div class="bank-notice-box">
+          <span class="bank-notice-icon">&#9432;</span>
+          <span class="bank-notice-text">Please check the beneficiary details before sending money</span>
+        </div>
+
+        <!-- Form fields container -->
+        <div class="bank-form-container">
+
+          <div class="bank-form-group">
+            <label class="bank-form-label" for="bank-input-acc">Account Number</label>
+            <input type="number" class="bank-form-input" id="bank-input-acc" placeholder="Enter Account Number"
+              autocomplete="off">
+          </div>
+
+          <div class="bank-form-group">
+            <label class="bank-form-label" for="bank-input-ifsc">IFSC Code</label>
+            <input type="text" class="bank-form-input" id="bank-input-ifsc" placeholder="Enter IFSC Code"
+              style="text-transform: uppercase;" autocomplete="off">
+          </div>
+
+          <div class="bank-form-group">
+            <label class="bank-form-label" for="bank-input-name">Beneficiary Name</label>
+            <input type="text" class="bank-form-input" id="bank-input-name" placeholder="Enter Beneficiary Name"
+              autocomplete="off">
+          </div>
+
+          <div class="bank-form-group">
+            <label class="bank-form-label" for="bank-input-amount">Amount</label>
+            <div class="bank-amount-input-wrap">
+              <span class="bank-currency-symbol">₹</span>
+              <input type="number" class="bank-form-input bank-amount-input" id="bank-input-amount"
+                placeholder="Enter Amount" min="1" autocomplete="off">
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Sticky footer Next button -->
+      <div class="bank-footer-action">
+        <button type="button" class="bank-pay-btn" id="btn-bank-pay-submit" disabled>Next</button>
+      </div>
+
+    </div>
+
+  </div> <!-- /app-container -->
+
+  <!-- ======================================= -->
+  <!-- MODAL / DIALOG OVERLAYS FOR EDIT MODE  -->
+  <!-- ======================================= -->
+
+  <!-- Image Upload / Replacement Modal -->
+  <div class="modal-overlay" id="image-edit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Edit Image Asset</span>
+        <button class="modal-close" id="img-modal-close">&times;</button>
+      </div>
+      <div style="font-size: 11px; color: #666; margin-bottom: 12px;">
+        Choose to upload a local image file or paste an image URL to replace the selected asset.
+      </div>
+      <div class="form-group">
+        <label>Upload Image File</label>
+        <input type="file" id="image-file-input" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label>Or Paste Image URL</label>
+        <input type="url" id="image-url-input" placeholder="https://example.com/image.png">
+      </div>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-cancel" id="img-modal-cancel">Cancel</button>
+        <button class="modal-btn modal-btn-save" id="img-modal-save">Apply Asset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Alerts Popup (Copy notifier, Info modal) -->
+  <div class="modal-overlay" id="alert-modal">
+    <div class="modal-content" style="text-align: center;">
+      <div id="alert-modal-icon" style="font-size: 32px; margin-bottom: 10px;">💬</div>
+      <div class="modal-header" id="alert-modal-title" style="justify-content: center; font-size: 15px;">Notification
+      </div>
+      <div id="alert-modal-message"
+        style="font-size: 12px; color: var(--text-medium); margin-bottom: 16px; line-height: 1.4;"></div>
+      <button class="modal-btn modal-btn-save" id="alert-modal-ok-btn" style="width: 100%;">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
